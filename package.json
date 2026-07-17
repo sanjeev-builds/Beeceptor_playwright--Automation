@@ -1,0 +1,42 @@
+{
+  "name": "beeceptor-http-callout-automation",
+  "version": "1.0.0",
+  "description": "End-to-end Playwright automation framework that validates Beeceptor's HTTP Callout (Proxy Rule) feature — endpoint creation, rule configuration, trigger, verification, and cleanup.",
+  "main": "index.js",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:chromium": "playwright test --project=chromium",
+    "test:trace": "playwright test --trace on",
+    "report": "playwright show-report reports/html-report",
+    "codegen": "playwright codegen https://beeceptor.com",
+    "install:browsers": "playwright install --with-deps chromium",
+    "clean": "node src/utils/cleanupManager.js --standalone",
+    "lint": "eslint . --ext .js",
+    "postinstall": "node -e \"console.log('\\n✔ Dependencies installed. Run: npx playwright install\\n')\""
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "beeceptor",
+    "http-callout",
+    "e2e-testing",
+    "page-object-model"
+  ],
+  "author": "Sanjeev",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^22.7.4",
+    "eslint": "^8.57.0"
+  }
+}
