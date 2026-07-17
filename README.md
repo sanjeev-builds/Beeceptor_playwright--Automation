@@ -23,6 +23,7 @@ assignment submission for the **Software Developer Intern** role at Beeceptor.
 8. [Troubleshooting](#8-troubleshooting)
 9. [Assumptions](#9-assumptions)
 10. [GitHub Repository Setup](#10-github-repository-setup)
+11. [Screenshots](#11-screenshots)
 
 ---
 
@@ -282,3 +283,19 @@ npx playwright install --with-deps chromium
 `.gitignore` already excludes `node_modules/`, `.env`, generated reports,
 screenshots, logs, and Playwright's trace/auth artifacts, so the repo stays
 clean for review.
+
+---
+
+## 11. Screenshots
+
+Evidence captured automatically during a run (full-page screenshots, saved
+under `screenshots/` locally and gitignored — the ones below are curated
+copies checked into `docs/screenshots/` for the README).
+
+| Beeceptor homepage | Mock Rules panel |
+|---|---|
+| ![Beeceptor homepage](docs/screenshots/homepage.png) | ![Mock Rules panel](docs/screenshots/mock-rules-panel.png) |
+
+**Dashboard request log — trigger verification**
+
+![Request log detail](docs/screenshots/request-log-verification.png)
