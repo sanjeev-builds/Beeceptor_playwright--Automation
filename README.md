@@ -1,8 +1,9 @@
 # Beeceptor HTTP Callout — Playwright Automation Framework
 
+[![Playwright Tests](https://github.com/sanjeev-builds/Beeceptor_playwright--Automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/sanjeev-builds/Beeceptor_playwright--Automation/actions/workflows/playwright.yml)
 [![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?logo=node.js&logoColor=white)](https://nodejs.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An end-to-end Playwright automation framework (JavaScript / Node.js) that validates
 Beeceptor's **HTTP Callout (Proxy Rule)** feature — endpoint creation, rule
@@ -32,15 +33,17 @@ assignment submission for the **Software Developer Intern** role at Beeceptor.
 The test suite performs a full, self-contained workflow:
 
 1. Opens the Beeceptor homepage.
-2. Creates two mock endpoints purely within Beeceptor's own ecosystem — a
-   **primary** endpoint (where the HTTP Callout rule lives) and a
-   **receiver** endpoint (which acts as the callout's outbound target).
-   Using a second Beeceptor endpoint instead of a third-party webhook
-   service (e.g. webhook.site) keeps the framework dependency-free and
-   fully reproducible in CI.
-3. Configures a synchronous HTTP Callout rule on the primary endpoint that
-   forwards incoming requests to the receiver endpoint, using Beeceptor's
-   `oReqBody` template helpers to build a realistic, dynamic payload.
+2. Creates one mock endpoint purely within Beeceptor's own ecosystem, which
+   plays **both roles**: it's where the HTTP Callout rule lives (primary)
+   and the callout's outbound target, on a different path (receiver). Using
+   a second path on the same Beeceptor endpoint instead of a third-party
+   webhook service (e.g. webhook.site) — or a second Beeceptor endpoint —
+   keeps the framework dependency-free, fully reproducible in CI, and avoids
+   Beeceptor's anonymous endpoint-creation rate limit.
+3. Configures a synchronous HTTP Callout rule on the endpoint that forwards
+   incoming requests on the trigger path to a different path on the same
+   endpoint, using Beeceptor's `oReqBody` template helpers to build a
+   realistic, dynamic payload.
 4. Triggers the rule via Playwright's `APIRequestContext` with a JSON payload.
 5. Verifies the callout executed successfully using **three independent
    signals**: the trigger response status, the live dashboard request log,
@@ -102,6 +105,9 @@ Design principles applied:
 
 ```
 beeceptor-playwright-automation/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml    # CI: lint + full suite on push/PR
 ├── src/
 │   ├── config/
 │   │   ├── env.config.js         # Central environment/config loader
@@ -127,6 +133,8 @@ beeceptor-playwright-automation/
 ├── reports/                   # HTML report, JSON results, execution summary
 ├── .env.example
 ├── .gitignore
+├── CONTRIBUTING.md
+├── LICENSE
 ├── package.json
 ├── playwright.config.js
 └── README.md
@@ -256,9 +264,11 @@ chromium` in your pipeline before `npx playwright test`.
    ("Wait for Callout Response") so the trigger request's own response
    directly reflects the callout's success/failure, giving the test a
    deterministic primary signal independent of UI timing.
-3. A second Beeceptor endpoint is used as the callout's target instead of
-   an external webhook-testing service, keeping the framework fully
-   self-contained and free of third-party dependencies or rate limits.
+3. A second path on the *same* Beeceptor endpoint is used as the callout's
+   target instead of an external webhook-testing service (or a second
+   Beeceptor endpoint), keeping the framework fully self-contained and free
+   of third-party dependencies or Beeceptor's anonymous endpoint-creation
+   rate limit.
 4. The framework defaults to **anonymous** Beeceptor usage (no account
    required) since that's the lowest-friction path for any reviewer to
    run this project immediately after cloning it. Account-based features
@@ -299,3 +309,15 @@ copies checked into `docs/screenshots/` for the README).
 **Dashboard request log — trigger verification**
 
 ![Request log detail](docs/screenshots/request-log-verification.png)
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, project conventions, and
+the checks a PR needs to pass (CI runs the same `npm run lint` and
+`npx playwright test` on every push).
+
+## License
+
+[MIT](LICENSE)

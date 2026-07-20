@@ -21,9 +21,9 @@ class MockRulesPage extends BasePage {
     await btnGroup.locator('.dropdown-toggle').click();
     
     // Wait for the New Callout Rule option and click it
-    const calloutOption = this.page.locator('text=New Callout Rule');
-    await calloutOption.waitFor({ state: 'visible', timeout: 5000 });
-    await calloutOption.click();
+    const calloutOption = this.resolveLocator(selectors.mockRules.newCalloutRuleOption);
+    await calloutOption.first().waitFor({ state: 'visible', timeout: 5000 });
+    await calloutOption.first().click();
 
     // Depending on the UI, select "HTTP Callout" (or similar) from a dropdown if necessary.
     // If it's a combobox or select:

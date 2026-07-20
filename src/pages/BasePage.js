@@ -1,5 +1,6 @@
 const logger = require('../utils/logger');
 const config = require('../config/env.config');
+const { buildStrategy } = require('../utils/locatorStrategy');
 
 class BasePage {
   constructor(page) {
@@ -28,19 +29,7 @@ class BasePage {
   }
 
   _buildStrategy(candidate) {
-    switch (candidate.type) {
-      case 'role':
-        return this.page.getByRole(candidate.role, { name: candidate.value });
-      case 'label':
-        return this.page.getByLabel(candidate.value);
-      case 'text':
-        return this.page.getByText(candidate.value);
-      case 'testId':
-        return this.page.getByTestId(candidate.value);
-      case 'css':
-      default:
-        return this.page.locator(candidate.value);
-    }
+    return buildStrategy(this.page, candidate);
   }
 
   /**

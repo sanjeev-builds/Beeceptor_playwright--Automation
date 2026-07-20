@@ -32,7 +32,7 @@ class RetryHelper {
           return result;
         }
       } catch (e) {
-        // Ignore errors during polling, keep trying
+        logger.warn('pollUntil iteration failed, retrying', { error: e.message });
       }
       await new Promise(resolve => setTimeout(resolve, pollIntervalMs));
     }

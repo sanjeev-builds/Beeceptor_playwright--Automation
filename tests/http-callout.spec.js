@@ -150,8 +150,8 @@ test.describe('Beeceptor — HTTP Callout Rule', () => {
             await dashboardPage.openRequestRow(matchedRow);
             await dashboardPage.screenshot('05-request-log-detail');
           }
-        } catch {
-          logger.warn('UI-based verification encountered an error');
+        } catch (e) {
+          logger.warn('UI-based verification encountered an error', { error: e.message });
         }
 
         // Signal (c): Management API cross-check (opt-in, requires API key).

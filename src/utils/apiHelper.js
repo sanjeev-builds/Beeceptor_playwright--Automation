@@ -3,6 +3,14 @@ const logger = require('./logger');
 
 class ApiHelper {
   /**
+   * Beeceptor's Management API expects the raw key as the Authorization
+   * value (not a "Bearer <key>" scheme).
+   */
+  _authHeaders() {
+    return { 'Authorization': config.credentials.apiKey };
+  }
+
+  /**
    * Triggers the configured endpoint via plain HTTP request.
    */
   async triggerEndpoint(request, endpointUrl, triggerPath, payload) {
@@ -34,9 +42,7 @@ class ApiHelper {
     
     try {
       const response = await request.get(url, {
-        headers: {
-          'Authorization': config.credentials.apiKey // Raw API key, NOT Bearer
-        }
+        headers: this._authHeaders(),
       });
       
       if (!response.ok()) {
@@ -65,9 +71,7 @@ class ApiHelper {
     
     try {
       const response = await request.delete(url, {
-        headers: {
-          'Authorization': config.credentials.apiKey
-        }
+        headers: this._authHeaders(),
       });
       return response.ok();
     } catch (e) {
@@ -87,9 +91,7 @@ class ApiHelper {
     
     try {
       const response = await request.delete(url, {
-        headers: {
-          'Authorization': config.credentials.apiKey
-        }
+        headers: this._authHeaders(),
       });
       return response.ok();
     } catch (e) {

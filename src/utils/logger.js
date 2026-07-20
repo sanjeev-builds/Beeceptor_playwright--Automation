@@ -17,7 +17,12 @@ class Logger {
     const logLine = `[${timestamp}] [${level.toUpperCase()}] ${message} ${formattedMeta}\n`;
 
     if (config.logging.toFile) {
-      fs.appendFileSync(this.logFile, logLine);
+      try {
+        fs.appendFileSync(this.logFile, logLine);
+      } catch (e) {
+        // Don't let a disk/permission problem crash the test run over a log line.
+        console.error(`[LOGGER] Failed to write to ${this.logFile}: ${e.message}`);
+      }
     }
     
     // Console output based on level (basic implementation)

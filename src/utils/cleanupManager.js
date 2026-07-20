@@ -50,4 +50,39 @@ class CleanupManager {
   }
 }
 
-module.exports = new CleanupManager();
+const cleanupManager = new CleanupManager();
+module.exports = cleanupManager;
+
+// Standalone CLI mode: `npm run clean` / `node src/utils/cleanupManager.js --standalone`.
+// Sweeps rules (and optionally hard-deletes the endpoint) for ENDPOINT_NAME
+// via the Management API, without spinning up a browser.
+if (require.main === module) {
+  (async () => {
+    const endpointName = config.endpoint.name;
+    if (!endpointName) {
+      logger.error('Standalone cleanup requires ENDPOINT_NAME to be set in .env');
+      process.exitCode = 1;
+      return;
+    }
+    if (!config.credentials.apiKey) {
+      logger.error('Standalone cleanup requires BEECEPTOR_API_KEY to be set in .env');
+      process.exitCode = 1;
+      return;
+    }
+
+    const { request } = require('@playwright/test');
+    const apiContext = await request.newContext();
+    try {
+      const result = await cleanupManager.cleanupAll({
+        request: apiContext,
+        mockRulesPage: null,
+        primaryEndpointName: endpointName,
+        receiverEndpointName: endpointName,
+      });
+      logger.info('Standalone cleanup finished', result);
+      if (!result.success) process.exitCode = 1;
+    } finally {
+      await apiContext.dispose();
+    }
+  })();
+}

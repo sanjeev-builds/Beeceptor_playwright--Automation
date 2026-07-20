@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const config = require('../config/env.config');
 const selectors = require('../config/selectors.config');
+const { buildStrategy } = require('../utils/locatorStrategy');
 
 /**
  * Global setup function to handle authentication if credentials are provided.
@@ -39,25 +40,18 @@ async function globalSetup() {
 
     // Wait for redirect to dashboard/console to ensure successful login
     await page.waitForURL('**/console**', { timeout: 15000 });
-    
+
     // Save state
     await page.context().storageState({ path: authFile });
     console.log('Authentication successful, session saved.');
   } catch (e) {
     console.error('Global setup authentication failed:', e.message);
-    // Depending on project needs, you might choose to throw e here,
-    // or let it run anonymously if auth fails.
+    // Credentials were explicitly provided, so a login failure here means
+    // tests would otherwise run anonymously without anyone noticing —
+    // fail the run loudly instead of masking a broken login flow.
+    throw e;
   } finally {
     await browser.close();
-  }
-}
-
-function buildStrategy(page, candidate) {
-  switch (candidate.type) {
-    case 'role': return page.getByRole(candidate.role, { name: candidate.value });
-    case 'label': return page.getByLabel(candidate.value);
-    case 'text': return page.getByText(candidate.value);
-    case 'css': default: return page.locator(candidate.value);
   }
 }
 

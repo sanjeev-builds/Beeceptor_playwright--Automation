@@ -33,7 +33,7 @@ class DashboardPage extends BasePage {
         logger.info('Dismissed cookie consent banner');
       }
     } catch (e) {
-      // Not present — nothing to dismiss
+      logger.warn('Cookie banner dismissal skipped', { error: e.message });
     }
 
     try {
@@ -43,14 +43,14 @@ class DashboardPage extends BasePage {
         logger.info('Dismissed onboarding sidebar');
       }
     } catch (e) {
-      // Not present — nothing to dismiss
+      logger.warn('Onboarding sidebar dismissal skipped', { error: e.message });
     }
   }
 
   async goToMockRules() {
     logger.info('Opening Mock Rules modal');
-    const mockRulesLink = this.page.locator(selectors.dashboard.mockRulesLink[0].value);
-    await mockRulesLink.evaluate(node => node.click()).catch(() => this.safeClick(selectors.dashboard.mockRulesLink));
+    const mockRulesLink = this.resolveLocator(selectors.dashboard.mockRulesLink);
+    await mockRulesLink.first().evaluate(node => node.click()).catch(() => this.safeClick(selectors.dashboard.mockRulesLink));
     // Modal takes a moment to animate in
     await this.page.waitForTimeout(1000);
   }
